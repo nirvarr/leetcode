@@ -25,3 +25,19 @@ class Solution:
 # - In an interview, say it out loud before overwriting the input:
 #   "I'll overwrite nums to save memory. Is that okay?"
 # - Full complexity answer: "O(n) time, O(1) extra space."
+
+
+# --- Re-solve (Day 3, 2026-12-09) --- clean, ~3 min, plan + complexity stated first
+class Solution:
+    def runningSum(self, nums: list[int]) -> list[int]:
+
+        total = 0
+
+        for i in range(len(nums)):
+            total += nums[i]
+            nums[i] = total
+        return nums
+
+# Re-solve review notes:
+# - Say "O(1) EXTRA space": I overwrite the input; the output doesn't count. Mention that it mutates the input.
+# - Variant without total: for i in range(1, len(nums)): nums[i] += nums[i - 1]
